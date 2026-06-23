@@ -7,7 +7,8 @@ Not everyone can use QR or have cashapp app installed.
 
 
 copy the 0wncashapp folder to your plugin dir and you need to go to the payments page
-and enable the plugin.  be sure to put in your description and instructions.    
+and enable the plugin.  be sure to put in your description and instructions. 
+You may want to make sure the order status is set to "on-hold"       
 
 
 
