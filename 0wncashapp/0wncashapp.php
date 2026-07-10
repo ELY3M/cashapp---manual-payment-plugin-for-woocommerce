@@ -109,8 +109,10 @@ function init_cashapp_class(){
          * Output for the order received page.
          */
         public function thankyou_page() {
+            if ('cashapp_manual' === $order->payment_method) {
             if ($this->instructions)
                 echo wpautop(wptexturize($this->instructions));
+            }
         }
 
 
@@ -124,7 +126,9 @@ function init_cashapp_class(){
          */
         public function email_instructions($order, $sent_to_admin, $plain_text = false) {
 
+            if ('cashapp_manual' === $order->payment_method) {
             echo wpautop(wptexturize($this->instructions)) . PHP_EOL;
+            }
             
         /*    
             if ($this->instructions && !$sent_to_admin && 'cashapp_manual' === $order->payment_method && $order->has_status('on-hold')) {
@@ -134,30 +138,7 @@ function init_cashapp_class(){
         
         }
 		
-		
 
-/* not used
-        public function payment_fields(){
-
-            if ( $description = $this->get_description() ) {
-                echo wpautop( wptexturize( $description ) );
-            }
-
-            ?>
-            <div id="custom_input">
-                <p class="form-row form-row-wide">
-                    <label for="mobile" class=""><?php _e('Mobile Number', $this->domain); ?></label>
-                    <input type="text" class="" name="mobile" id="mobile" placeholder="" value="">
-                </p>
-                <p class="form-row form-row-wide">
-                    <label for="transaction" class=""><?php _e('Transaction ID', $this->domain); ?></label>
-                    <input type="text" class="" name="transaction" id="transaction" placeholder="" value="">
-                </p>
-            </div>
-			
-            <?php
-        }
-*/
 
         /**
          * Process the payment and return the result.
@@ -196,18 +177,9 @@ function add_cashapp_class($methods) {
 }
 
 add_action('woocommerce_checkout_process', 'process_cashapp_payment');
-function process_cashapp_payment(){
-
+function process_cashapp_payment() { 
     if($_POST['payment_method'] != 'cashapp_manual')
         return;
-
-/*
-    if( !isset($_POST['mobile']) || empty($_POST['mobile']) )
-        wc_add_notice( __( 'Please add your mobile number', $this->domain ), 'error' );
-
-    if( !isset($_POST['transaction']) || empty($_POST['transaction']) )
-        wc_add_notice( __( 'Please add your transaction ID', $this->domain ), 'error' );
-*/
 
 }
 
@@ -220,29 +192,17 @@ function cashapp_payment_update_order_meta($order_id) {
     if($_POST['payment_method'] != 'cashapp_manual')
         return;
 
-    // echo "<pre>";
-    // print_r($_POST);
-    // echo "</pre>";
-    // exit();
-
-    //update_post_meta( $order_id, 'mobile', $_POST['mobile'] );
-    //update_post_meta( $order_id, 'transaction', $_POST['transaction'] );
 }
 
 /**
  * Display field value on the order edit page
  */
 add_action( 'woocommerce_admin_order_data_after_billing_address', 'custom_checkout_field_display_admin_order_meta', 10, 1 );
-function custom_checkout_field_display_admin_order_meta($order){
+function custom_checkout_field_display_admin_order_meta($order) { 
     $method = get_post_meta( $order->id, '_payment_method', true );
     if($method != 'cashapp_manual')
         return;
 
-    //$mobile = get_post_meta( $order->id, 'mobile', true );
-    //$transaction = get_post_meta( $order->id, 'transaction', true );
-
-    //echo '<p><strong>'.__( 'Mobile Number' ).':</strong> ' . $mobile . '</p>';
-    //echo '<p><strong>'.__( 'Transaction ID').':</strong> ' . $transaction . '</p>';
 }
 
 
